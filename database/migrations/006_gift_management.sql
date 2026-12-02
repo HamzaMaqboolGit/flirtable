@@ -1,0 +1,6 @@
+ALTER TABLE gifts ADD COLUMN IF NOT EXISTS description VARCHAR(500) NULL;
+ALTER TABLE gifts ADD COLUMN IF NOT EXISTS display_order INT NOT NULL DEFAULT 0;
+ALTER TABLE gifts ADD COLUMN IF NOT EXISTS archived_at DATETIME NULL;
+ALTER TABLE gifts ADD COLUMN IF NOT EXISTS updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP;
+CREATE INDEX idx_gifts_management ON gifts(active,archived_at,coin_cost,display_order);
+INSERT INTO schema_migrations(version) VALUES ('006_gift_management') ON DUPLICATE KEY UPDATE version=VALUES(version);

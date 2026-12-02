@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Flirra — Meet your moment</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/styles.css" />
+    <link rel="stylesheet" href="/extras.css" />
+    <link rel="stylesheet" href="/auth.css" />
+    <link rel="stylesheet" href="/nav-fix.css" />
+    <link rel="stylesheet" href="/history.css" />
+    <link rel="stylesheet" href="/discover.css" />
+    <link rel="stylesheet" href="/discover-fixes.css" />
+    <link rel="stylesheet" href="/live.css" />
+    <link rel="stylesheet" href="/messages.css" />
+    <link rel="stylesheet" href="/messages-overrides.css?v=messages-state-1" />
+    <link rel="stylesheet" href="/messages-contrast-fixes.css?v=messages-contrast-1" />
+    <link rel="stylesheet" href="/auth-visual-fixes.css?v=auth-visual-1" />
+    <link rel="stylesheet" href="/call.css" />
+    <link rel="stylesheet" href="/demo.css" />
+    <link rel="stylesheet" href="/polish.css" />
+    <link rel="stylesheet" href="/customer-ui-fixes.css?v=customer-ui-1" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <header class="topbar">
+        <a class="brand" href="/discover" aria-label="Flirra home"><span class="brand-heart">♡</span><span>Flirra</span></a>
+        <nav class="desktop-nav" aria-label="Primary navigation">
+          <button class="nav-link active" data-view="discover">Discover</button>
+          <button class="nav-link" data-view="live">LIVE <span class="live-dot"></span></button>
+          <button class="nav-link" data-view="messages">Messages <span class="badge">3</span></button>
+          <button class="nav-link" data-view="wallet">Wallet</button>
+          <button class="nav-link" data-view="history">History</button>
+        </nav>
+        <div class="top-actions"><button class="coin-pill" onclick="openCoins()" hidden><span class="coin-icon">◉</span><span>Balance unavailable</span><b aria-label="Add coins">+</b></button><div class="notify-wrap" hidden><button class="icon-btn" title="Notifications" aria-label="Notifications" onclick="toggleNotifications()">♧</button><div class="notification-pop" id="notifications"><strong>Notifications</strong><p>Notifications require an authenticated account.</p></div></div><div class="avatar-wrap" hidden><button class="avatar-trigger" aria-haspopup="menu" aria-expanded="false" onclick="toggleAccount()"><span class="avatar">?</span><span class="avatar-chevron" aria-hidden="true">⌄</span></button><div class="account-pop" id="account" role="menu"><div class="account-top"><span class="avatar large">?</span><div><strong>Account</strong><small></small></div></div><hr><button role="menuitem" onclick="openOwnProfile();closeMenus()">♙ <span>My Profile</span></button><button role="menuitem" onclick="openAccountSettings();closeMenus()">⚙ <span>Account settings</span></button><button role="menuitem" onclick="openCreatorOnboarding();closeMenus()">✦ <span>Become a Creator</span></button><hr><button role="menuitem" class="danger" onclick="logoutFlirra()">⇥ <span>Log out</span></button></div></div></div>
+      </header>
+
+      <main id="main-content"></main>
+
+      <nav class="bottom-nav" aria-label="Mobile navigation">
+        <button class="nav-link active" data-view="discover"><span>◈</span>Discover</button>
+        <button class="nav-link" data-view="live"><span>◉</span>LIVE</button>
+        <button class="nav-link" data-view="messages"><span>◌</span>Messages</button>
+        <button class="nav-link" data-view="wallet"><span>▣</span>Wallet</button>
+        <button class="nav-link" data-view="history"><span>◷</span>History</button>
+      </nav>
+    </div>
+    <script src="/api-client.js?v=goal3-runtime-1"></script>
+    <script src="/call.js?v=20261201-2"></script>
+  <script src="/app.js?v=goal3-runtime-1"></script>
+    <script src="/auth.js?v=goal3-runtime-1"></script>
+    <script src="/auth-content-fixes.js?v=auth-content-1"></script>
+    <script src="/demo.js?v=20261201-7"></script>
+    <script src="/social-runtime.js?v=discover-reference-2"></script>
+    <script src="/live-runtime.js?v=live-real-1"></script>
+    <script src="/live-boot.js?v=live-real-1"></script>
+    <script src="/messages-runtime.js?v=messages-premium-2"></script>
+    <script src="/messages-fixes.js?v=messages-premium-2"></script>
+    <script type="module" src="/goals7-8.mjs?v=goal7-8-1"></script>
+    <script src="/history-fixes.js?v=history-runtime-1"></script>
+    <script src="/financial-runtime.js?v=goal9-12-1"></script>
+    <script src="/customer-ui-fixes.js?v=customer-ui-1"></script>
+    <script>if(location.pathname==='/wallet'&&window.wallet)window.wallet();</script>
+    <link rel="stylesheet" href="/admin.css?v=20261201-12" />
+    <script src="/admin.js?v=goal3-runtime-1"></script>
+    <script src="/admin-final.js?v=goal4-frontend-1"></script>
+  </body>
+</html>

@@ -1,0 +1,6 @@
+import 'dotenv/config'; import mysql from 'mysql2/promise'; import bcrypt from 'bcryptjs'; import {createInterface} from 'node:readline/promises'; import {stdin as input,stdout as output} from 'node:process';
+const email=process.argv[2]?.trim().toLowerCase(); if(!email) throw new Error('Usage: npm run admin:create -- admin@example.com');
+if(!process.env.DB_HOST||!process.env.DB_USER||!process.env.DB_NAME) throw new Error('DB_HOST, DB_USER and DB_NAME are required');
+const rl=createInterface({input,output}); const password=await rl.question('Administrator password (hidden input is unavailable in this terminal): '); await rl.close(); if(password.length<12) throw new Error('Password must be at least 12 characters');
+const c=await mysql.createConnection({host:process.env.DB_HOST,port:Number(process.env.DB_PORT||3306),user:process.env.DB_USER,password:process.env.DB_PASSWORD,database:process.env.DB_NAME}); const hash=await bcrypt.hash(password,12);
+await c.execute("INSERT INTO users(email,password_hash,role,account_type,is_adult_verified,email_verified_at) VALUES(?,?,'super_admin','email',TRUE,UTC_TIMESTAMP()) ON DUPLICATE KEY UPDATE password_hash=VALUES(password_hash),role='super_admin',status='active'",[email,hash]); console.log(`Super administrator created or updated for ${email}`); await c.end();

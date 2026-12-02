@@ -1,0 +1,14 @@
+.messages-page input,.messages-page textarea,.messages-page button{font:inherit;box-sizing:border-box}
+.messages-page input,.messages-page textarea{color:#f8f6fa;background:#251e2e}
+.messages-page .conversation-row{background:#171321;color:#f5f3f7;border:0;box-shadow:none}
+.messages-page .conversation-row:hover{background:#231c30}
+.messages-page .conversation-row.active{background:rgba(237,33,139,.16)}
+.messages-page .messages-search input{background:transparent;color:#f8f6fa;border:0;outline:0}
+.messages-page .chat-composer{background:#211a29;color:#f8f6fa}
+.messages-page .chat-composer textarea{background:transparent;color:#f8f6fa}
+.messages-page .chat-composer button{color:#f8f6fa;background:transparent}
+.messages-page .chat-composer .send-message{background:#ed218b;color:#fff}
+.messages-page .message-line{margin:10px 0}
+.messages-page .message-line.outgoing{justify-content:flex-end}
+.messages-page .message-line.outgoing .bubble{background:#ed218b;color:#fff}
+.messages-page .bubble{background:#211a29;color:#f8f6fa}
